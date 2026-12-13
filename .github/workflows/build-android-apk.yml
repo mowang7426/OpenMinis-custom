@@ -44,12 +44,14 @@ jobs:
 
       - name: Build PRoot and sandbox assets
         run: |
+          export ANDROID_HOME="${ANDROID_HOME:-$HOME/android-sdk}"
           export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/28.2.13676358"
           ./deps/build_proot.sh
           ./scripts/prepare_android_sandbox.sh
 
       - name: Build rclone Android library
         run: |
+          export ANDROID_HOME="${ANDROID_HOME:-$HOME/android-sdk}"
           export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/28.2.13676358"
           go install golang.org/x/mobile/cmd/gomobile@latest
           gomobile init
