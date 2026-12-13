@@ -57,7 +57,7 @@ jobs:
         working-directory: src/android
         env:
           JAVA_TOOL_OPTIONS: -Xmx6g -XX:+UseParallelGC
-        run: ./gradlew --no-daemon --max-workers=1 -Pkotlin.compiler.execution.strategy=in-process :app:assembleGithubDebug
+        run: ./gradlew --no-daemon --max-workers=1 -Dorg.gradle.jvmargs=-Xmx6g -Pkotlin.compiler.execution.strategy=in-process :app:assembleGithubDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
