@@ -32,6 +32,8 @@ jobs:
       - name: Install Android SDK packages
         shell: bash
         run: |
+          export ANDROID_HOME="${ANDROID_HOME:-$HOME/android-sdk}"
+          export ANDROID_SDK_ROOT="$ANDROID_HOME"
           mkdir -p "$ANDROID_HOME/cmdline-tools"
           curl -fsSL https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -o /tmp/android-tools.zip
           mkdir -p "$ANDROID_HOME/cmdline-tools/latest"
