@@ -30,7 +30,9 @@ jobs:
           cache-dependency-path: deps/rclone-mobile/go.sum
 
       - name: Install Android SDK packages
-        run: "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platform-tools' 'ndk;28.2.13676358' 'cmake;3.22.1' 'platforms;android-36' 'build-tools;36.0.0'
+        shell: bash
+        run: |
+          "$ANDROID_HOME/cmdline-tools/16.0/bin/sdkmanager" 'platform-tools' 'ndk;28.2.13676358' 'cmake;3.22.1' 'platforms;android-36' 'build-tools;36.0.0'
 
       - name: Build PRoot and sandbox assets
         run: |
