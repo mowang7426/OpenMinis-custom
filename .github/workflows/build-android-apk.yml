@@ -53,7 +53,9 @@ jobs:
 
       - name: Build APK
         working-directory: src/android
-        run: ./gradlew :app:assembleGithubDebug
+        env:
+          GRADLE_OPTS: -Xmx5g -Dorg.gradle.workers.max=2 -Dkotlin.daemon.jvm.options=-Xmx3g
+        run: ./gradlew --no-daemon --max-workers=2 :app:assembleGithubDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
